@@ -1,0 +1,11 @@
+{
+  "file_path": "Embedding_Source_data/new folder/oreillysergiopereiracursorforsoftwareengineers1747950129942.pdf",
+  "file_hash": "af344437ef8b65907a23d6d1addc6b8d1a7f032e4d4c089ab5eb68517886347d",
+  "total_chunks": 93,
+  "processing_time": 0.710048,
+  "timestamp": "2025-08-19T12:43:34.112566",
+  "provider": "huggingface",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunk_size": 1000,
+  "chunk_overlap": 200
+}

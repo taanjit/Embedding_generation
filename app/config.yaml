@@ -1,0 +1,124 @@
+# Document to Embeddings Converter Configuration
+
+# Provider settings
+providers:
+  openai:
+    api_key: ${OPENAI_API_KEY}  # Set via environment variable
+    models:
+      - text-embedding-3-small
+      - text-embedding-3-large
+      - text-embedding-ada-002
+    default_model: text-embedding-3-small
+    
+  groq:
+    api_key: ${GROQ_API_KEY}
+    api_base: https://api.groq.com/openai/v1
+    models:
+      - llama-3.1-70b
+      - mixtral-8x7b
+    default_model: llama-3.1-70b
+    
+  ollama:
+    api_base: http://localhost:11434
+    models:
+      - llama3.3
+      - llama2
+      - mistral
+      - nomic-embed-text
+    default_model: nomic-embed-text
+    
+  huggingface:
+    models:
+      - sentence-transformers/all-MiniLM-L6-v2
+      - sentence-transformers/all-mpnet-base-v2
+      - BAAI/bge-large-en-v1.5
+    default_model: sentence-transformers/all-MiniLM-L6-v2
+
+# Processing settings
+processing:
+  chunk_size: 1000
+  chunk_overlap: 200
+  batch_size: 100
+  max_retries: 3
+  timeout: 60
+  
+  # Text splitter settings
+  separators:
+    - "\n\n"
+    - "\n"
+    - " "
+    - ""
+
+# Storage settings
+storage:
+  default_format: numpy
+  compression: true
+  include_metadata: true
+  
+  # Cache settings
+  cache:
+    enabled: true
+    directory: ./.cache/embeddings
+    ttl: 86400  # 24 hours in seconds
+
+# Document processing settings
+documents:
+  supported_formats:
+    - .txt
+    - .pdf
+    - .docx
+    - .doc
+    - .md
+    - .csv
+    - .json
+    - .html
+    - .rtf
+    
+  # Preprocessing options
+  preprocessing:
+    remove_headers_footers: true
+    extract_tables: true
+    extract_images_text: false
+    normalize_whitespace: true
+
+# Logging settings
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: embeddings_converter.log
+  console: true
+
+# Advanced settings
+advanced:
+  # Vector store integration
+  vector_store:
+    enabled: false
+    type: chromadb  # Options: chromadb, faiss, pinecone, weaviate
+    collection_name: document_embeddings
+    
+  # Similarity search
+  similarity:
+    enabled: false
+    metric: cosine  # Options: cosine, euclidean, dot_product
+    top_k: 10
+    
+  # Quality checks
+  quality:
+    check_duplicates: true
+    min_chunk_length: 50
+    max_chunk_length: 2000
+    validate_embeddings: true
+
+# API rate limiting
+rate_limiting:
+  requests_per_minute: 60
+  tokens_per_minute: 90000
+  concurrent_requests: 5
+
+# Error handling
+error_handling:
+  retry_on_failure: true
+  max_retries: 3
+  backoff_factor: 2
+  save_failed_chunks: true
+  failed_chunks_file: failed_chunks.json
